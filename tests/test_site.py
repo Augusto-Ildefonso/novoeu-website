@@ -197,6 +197,14 @@ class Copy(unittest.TestCase):
         for later in ("/privacidade/", "/termos/", "/suporte/"):
             self.assertEqual(hrefs.count(later), 1 if (ROOT / later.strip("/")).exists() else 0)
 
+    def test_the_logo_is_the_full_red_newme_with_all_three_colors(self):
+        tags = pages()["index.html"].tags
+        brand = next(i for i, (t, a) in enumerate(tags) if t == "a" and "brand" in a.get("class", ""))
+        logo = next(a for t, a in tags[brand:] if t == "img")
+        self.assertEqual(logo["src"], "/img/stage-3.svg")  # stage 3: red, orange and yellow
+        self.assertEqual((ROOT / "img/favicon.svg").read_bytes(), (ROOT / "img/stage-3.svg").read_bytes())
+        self.assertTrue((ROOT / "img/apple-touch-icon.png").exists())
+
     def test_open_graph_image_exists(self):
         metas = {a.get("property"): a.get("content") for a in pages()["index.html"].all("meta") if a.get("property")}
         image = metas.get("og:image", "")
