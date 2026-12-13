@@ -265,18 +265,25 @@ CHROME = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 class Layout(unittest.TestCase):
     """Loads each page in real frames of phone and desktop widths (headless Chrome) and measures the layout."""
 
-    WIDTHS = (320, 390, 768, 1280)
+    WIDTHS = (320, 390, 768, 1024, 1280, 1440)
     PATHS = ("/", "/waitlist/", "/404.html")
 
     HARNESS = """<!doctype html><meta charset=utf-8><body><pre id=out>pending</pre><script>
     const widths=%s, paths=%s, results=[]; let todo=widths.length*paths.length;
     for (const path of paths) for (const w of widths) {
       const f=document.createElement('iframe'); f.width=w; f.height=900; f.style.border=0; f.src=path;
-      f.onload=()=>{ setTimeout(()=>{ const d=f.contentDocument, e=d.documentElement, b=d.querySelector('.brand');
+      f.onload=()=>{ const t0=Date.now(); const ready=()=>{ const d=f.contentDocument; return d && d.body && getComputedStyle(d.body).backgroundColor!=='rgba(0, 0, 0, 0)' && d.fonts.status==='loaded'; };
+      const wait=()=>{ if(ready()||Date.now()-t0>10000) setTimeout(go,100); else setTimeout(wait,100); };
+      const go=()=>{ const d=f.contentDocument, e=d.documentElement, b=d.querySelector('.brand');
         const left=sel=>{const n=d.querySelector(sel);return n?Math.round(n.getBoundingClientRect().left):null};
-        results.push({path, w, scrollWidth:e.scrollWidth, brandHeight:b?b.getBoundingClientRect().height:0,
+        const broken=[]; const walker=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT);
+        while(walker.nextNode()){ const n=walker.currentNode; const tag=n.parentElement.tagName; if(tag==='SCRIPT'||tag==='STYLE'||tag==='TITLE') continue;
+          for(const m of n.nodeValue.matchAll(/\\S+/g)){ if(m[0].includes('-')) continue; const r=d.createRange(); r.setStart(n,m.index); r.setEnd(n,m.index+m[0].length);
+            const tops=new Set([...r.getClientRects()].map(x=>Math.round(x.top/4))); if(tops.size>1) broken.push(m[0]); } }
+        results.push({path, w, broken:broken.slice(0,6), scrollWidth:e.scrollWidth, brandHeight:b?b.getBoundingClientRect().height:0,
           h1Left:left('.hero h1'), leadLeft:left('.hero .lead'), ctaLeft:left('.hero .cta'), artLeft:left('.hero-art')});
-        if(--todo===0) document.getElementById('out').textContent=JSON.stringify(results); },500); };
+        if(--todo===0) document.getElementById('out').textContent=JSON.stringify(results); };
+      wait(); };
       document.body.appendChild(f);
     }</script>"""
 
@@ -329,6 +336,11 @@ class Layout(unittest.TestCase):
                 self.assertEqual(r["leadLeft"], r["h1Left"], "the intro paragraph is not under the headline")
                 self.assertEqual(r["ctaLeft"], r["h1Left"], "the button is not under the headline")
                 self.assertGreater(r["artLeft"], r["h1Left"], "the mascot should sit to the right of the text")
+
+    def test_no_word_is_broken_in_the_middle(self):
+        for r in self.results:
+            with self.subTest(path=r["path"], width=r["w"]):
+                self.assertEqual(r["broken"], [], "words split across two lines")
 
     def test_the_logo_stays_on_one_line(self):
         for r in (r for r in self.results if r["path"] == "/"):

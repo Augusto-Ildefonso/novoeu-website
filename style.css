@@ -125,8 +125,8 @@ p { margin: 0 0 12px; text-wrap: pretty; }
 /* XP and badges */
 .stat { text-align: center; }
 .stat b { display: block; font-family: "Poetsen One", "Nunito", sans-serif; font-weight: 400; font-size: 2.25rem; line-height: 1.1; color: var(--title); }
-.badges { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
-.badges li { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--surface); border: 2px solid var(--border); border-radius: 18px; font-weight: 700; color: var(--ink); }
+.badges { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); }
+.badges li { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--surface); border: 2px solid var(--border); border-radius: 18px; font-weight: 700; color: var(--ink); overflow-wrap: normal; }
 .medal { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; }
 .medal img { width: 24px; height: 24px; }
 .medal-green { background: var(--green); box-shadow: 0 3px 0 #2a8f38; }
@@ -184,6 +184,7 @@ p { margin: 0 0 12px; text-wrap: pretty; }
   .hero .lead { max-width: 38ch; font-size: 1.3125rem; }
   .cta { justify-items: start; }
   .steps { grid-template-columns: repeat(3, 1fr); }
+  .badges { grid-template-columns: repeat(3, 1fr); }
   .plans { grid-template-columns: repeat(2, 1fr); }
   .site-footer .wrap { grid-auto-flow: column; justify-content: space-between; text-align: left; }
 }
