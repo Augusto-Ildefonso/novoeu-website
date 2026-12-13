@@ -7,6 +7,7 @@
 @font-face { font-family: "Poetsen One"; font-weight: 400; src: url("/fonts/PoetsenOne-Regular.ttf") format("truetype"); font-display: swap; }
 
 :root {
+  color-scheme: light;
   --bg: #fff8eb;
   --surface: #ffffff;
   --sunken: #f3e9d5;
@@ -23,19 +24,6 @@
   --blue: #22d1f6;
   --green: #3cbd4f;
   --tile: #fff0d5;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #1d1d1d;
-    --surface: #2b2b2b;
-    --sunken: #242424;
-    --border: #3b3b3b;
-    --depth: #131313;
-    --title: #ff895c;
-    --ink: #f5f5f5;
-    --text: #bcbcbc;
-    --muted: #a3a3a3;
-  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }

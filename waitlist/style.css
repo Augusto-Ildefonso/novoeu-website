@@ -7,6 +7,7 @@
 
 /* Tokens mirror the app's asset-catalog colors (BgBase, Surface, TextTitle, BrandYellow, ...). */
 :root {
+  color-scheme: light;
   --bg: #fff8ec;
   --surface: #ffffff;
   --border: #e8dcc4;
@@ -18,18 +19,6 @@
   --on-brand: #2a2a2a;
   --error: #da1f05;
   --ok: #2f8f3a;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #1d1d1d;
-    --surface: #2b2b2b;
-    --border: #3c3c3c;
-    --title: #ff8a5c;
-    --text: #bdbdbd;
-    --input: #3b3b3b;
-    --error: #ff7a66;
-    --ok: #6fd07a;
-  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }

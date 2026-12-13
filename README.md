@@ -2,12 +2,12 @@
 
 The public site for `https://novoeu.app.br`: a product introduction (home), the TestFlight waitlist (`/waitlist/`) and
 `app-ads.txt`. Plain HTML and CSS, no build step, no JavaScript on the home page, no cookies, no trackers. Published by
-GitHub Pages from the root of the `main` branch. Everything is in Portuguese (pt-BR) and follows the app's theme.
+GitHub Pages from the root of the `main` branch. Everything is in Portuguese (pt-BR) and follows the app's theme, in its light version only (no dark mode, on purpose).
 
 ## Files
 | Path | What |
 |---|---|
-| `index.html`, `style.css` | Home page and the theme (the app's colors for light and dark, Poetsen One + Nunito) |
+| `index.html`, `style.css` | Home page and the theme (the app's light colors, Poetsen One + Nunito) |
 | `waitlist/` | The waitlist page, `app.js` and `config.js` copied unchanged from the `waitlist` worktree. It posts to the Supabase function named in `config.js` |
 | `img/`, `fonts/` | The app's own artwork (SVG, exported from its asset catalog) and fonts |
 | `app-ads.txt` | AdMob's seller line (`pub-6323146408257170`) |
@@ -26,7 +26,7 @@ python3 -m unittest discover -s tests -v
 ```
 The checks cover links and assets, page basics (language, title, description, one `h1`, image `alt`), copy rules (no
 price, nothing about groups or screen-time blocking, no script on the home page), no external requests or tracking
-storage, dark mode and reduced motion, a visible focus style, text contrast of at least 4.5:1 in both modes, and, with
+storage, light-only colors and reduced motion, a visible focus style, text contrast of at least 4.5:1 in both modes, and, with
 Google Chrome installed, the real layout at 320, 390, 768 and 1280 px (no sideways scroll, the logo on one line, the hero
 laid out in two columns on wide screens).
 

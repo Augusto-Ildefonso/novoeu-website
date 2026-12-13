@@ -216,20 +216,31 @@ def contrast(a, b):
 
 
 def tokens(css):
-    """Custom properties of the light (first :root) and dark (:root inside prefers-color-scheme: dark) blocks."""
+    """Custom properties of the (only) :root block: the site is always light."""
     blocks = re.findall(r":root\s*\{([^}]*)\}", css)
-    parse = lambda body: dict(re.findall(r"(--[\w-]+)\s*:\s*(#[0-9a-fA-F]{6})", body))
-    light = parse(blocks[0])
-    dark = {**light, **parse(blocks[1])}
-    return light, dark
+    assert len(blocks) == 1, "the site is light only: exactly one :root block"
+    return dict(re.findall(r"(--[\w-]+)\s*:\s*(#[0-9a-fA-F]{6})", blocks[0]))
 
 
 class Theme(unittest.TestCase):
     css = (ROOT / "style.css").read_text() if (ROOT / "style.css").exists() else ""
 
-    def test_dark_and_motion_rules(self):
-        self.assertIn("prefers-color-scheme: dark", self.css)
+    def test_the_site_is_always_light_and_respects_reduced_motion(self):
+        for css in ROOT.rglob("*.css"):
+            text = css.read_text()
+            with self.subTest(css=css.relative_to(ROOT).as_posix()):
+                self.assertNotIn("prefers-color-scheme: dark", text, "the site has no dark mode")
+        self.assertIn("color-scheme: light", self.css)
         self.assertIn("prefers-reduced-motion: reduce", self.css)
+
+    def test_pages_declare_a_light_only_color_scheme(self):
+        for name, page in pages().items():
+            with self.subTest(page=name):
+                metas = [a for a in page.all("meta")]
+                self.assertIn("light", [a.get("content") for a in metas if a.get("name") == "color-scheme"])
+                themes = [a for a in metas if a.get("name") == "theme-color"]
+                self.assertEqual(len(themes), 1, "one theme-color, no dark variant")
+                self.assertNotIn("dark", themes[0].get("media", ""))
 
     def test_focus_visible(self):
         self.assertIn(":focus-visible", self.css)
@@ -239,13 +250,12 @@ class Theme(unittest.TestCase):
         self.assertIn('"Nunito"', self.css)
 
     def test_contrast_at_least_4_5(self):
-        light, dark = tokens(self.css)
+        palette = tokens(self.css)
         pairs = [("--text", "--bg"), ("--text", "--surface"), ("--title", "--bg"), ("--title", "--surface"),
-                 ("--on-brand", "--brand"), ("--muted", "--bg"), ("--muted", "--surface")]
-        for mode, palette in (("light", light), ("dark", dark)):
-            for fg, bg in pairs:
-                with self.subTest(mode=mode, pair=f"{fg} on {bg}"):
-                    self.assertGreaterEqual(contrast(palette[fg], palette[bg]), 4.5)
+                 ("--on-brand", "--brand"), ("--muted", "--bg"), ("--muted", "--surface"), ("--ink", "--bg")]
+        for fg, bg in pairs:
+            with self.subTest(pair=f"{fg} on {bg}"):
+                self.assertGreaterEqual(contrast(palette[fg], palette[bg]), 4.5)
 
 
 CHROME = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
