@@ -1,0 +1,67 @@
+# NovoEu website
+
+The public site for `https://novoeu.app.br`: a product introduction (home), the TestFlight waitlist (`/waitlist/`) and
+`app-ads.txt`. Plain HTML and CSS, no build step, no JavaScript on the home page, no cookies, no trackers. Published by
+GitHub Pages from the root of the `main` branch. Everything is in Portuguese (pt-BR) and follows the app's theme.
+
+## Files
+| Path | What |
+|---|---|
+| `index.html`, `style.css` | Home page and the theme (the app's colors for light and dark, Poetsen One + Nunito) |
+| `waitlist/` | The waitlist page, `app.js` and `config.js` copied unchanged from the `waitlist` worktree. It posts to the Supabase function named in `config.js` |
+| `img/`, `fonts/` | The app's own artwork (SVG, exported from its asset catalog) and fonts |
+| `app-ads.txt` | AdMob's seller line (`pub-6323146408257170`) |
+| `CNAME`, `.nojekyll` | GitHub Pages: the custom domain, and "do not run Jekyll" |
+| `404.html`, `robots.txt`, `sitemap.xml` | Standard site files |
+| `tests/test_site.py` | The checks |
+
+**Not here yet:** `/privacidade/`, `/termos/`, `/suporte/` (they need the owner's name and contact e-mail, and a legal
+review). When a page is added: create `<name>/index.html`, add it to `sitemap.xml`, and add **one** link to it in the
+footer of `index.html` (the checks require exactly one link once the page exists, and none before).
+
+## Preview and checks
+```bash
+python3 -m http.server 8080          # then open http://127.0.0.1:8080
+python3 -m unittest discover -s tests -v
+```
+The checks cover links and assets, page basics (language, title, description, one `h1`, image `alt`), copy rules (no
+price, nothing about groups or screen-time blocking, no script on the home page), no external requests or tracking
+storage, dark mode and reduced motion, a visible focus style, text contrast of at least 4.5:1 in both modes, and, with
+Google Chrome installed, the real layout at 320, 390, 768 and 1280 px (no sideways scroll, the logo on one line, the hero
+laid out in two columns on wide screens).
+
+## Going live
+1. **Create the public repo and push** (publishes the files):
+   `gh repo create novoeu-website --public --source . --push`
+2. **GitHub Pages:** repo Settings > Pages > Source "Deploy from a branch", branch `main`, folder `/ (root)`. Custom domain
+   `novoeu.app.br`, Save. (Optional but recommended: account Settings > Pages > Add a domain, to verify `novoeu.app.br` so
+   nobody else can claim it.)
+3. **DNS at Registro.br** (Meus domínios > novoeu.app.br > Editar zona). Add these; leave every existing record alone
+   (the root `MX` for Resend, `resend._domainkey`, `send`, `rsend`, `_dmarc`, `api` and the ACM validation record stay):
+
+   | Type | Name | Value |
+   |---|---|---|
+   | A | `novoeu.app.br` (the root) | `185.199.108.153` |
+   | A | root | `185.199.109.153` |
+   | A | root | `185.199.110.153` |
+   | A | root | `185.199.111.153` |
+   | AAAA | root | `2606:50c0:8000::153` |
+   | AAAA | root | `2606:50c0:8001::153` |
+   | AAAA | root | `2606:50c0:8002::153` |
+   | AAAA | root | `2606:50c0:8003::153` |
+   | CNAME | `www` | `augusto-ildefonso.github.io` |
+
+   Source: GitHub's "Managing a custom domain for your GitHub Pages site" (checked 2026-12-13). TTL 300 while testing.
+4. Check: `dig +short novoeu.app.br A`, then wait for GitHub's certificate and tick **Enforce HTTPS** in Pages settings
+   (it can take up to 24 hours).
+5. Verify: `https://novoeu.app.br/`, `https://www.novoeu.app.br/` (redirects to the root), `/app-ads.txt`, `/waitlist/`,
+   a missing page shows `404.html`; and that e-mail (Resend) and `https://api.novoeu.app.br/health/ready` still work.
+
+**Rollback:** delete the nine records above at Registro.br and remove the custom domain in the Pages settings.
+
+## Notes
+- `waitlist/config.js` holds the public URL of the Supabase function (no key). The function currently allows any origin;
+  restricting it to `https://novoeu.app.br` is an optional hardening step, done in the function, not here.
+- `img/og.png` (link preview) and `img/apple-touch-icon.png` were drawn from the app's artwork and fonts with headless Chrome.
+- AdMob reads `app-ads.txt` from the **root** domain (`https://novoeu.app.br/app-ads.txt`); set the same domain as the
+  developer website in App Store Connect.

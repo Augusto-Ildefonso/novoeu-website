@@ -248,5 +248,83 @@ class Theme(unittest.TestCase):
                     self.assertGreaterEqual(contrast(palette[fg], palette[bg]), 4.5)
 
 
+CHROME = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+
+
+@unittest.skipUnless(CHROME.exists(), "needs Google Chrome for the layout check")
+class Layout(unittest.TestCase):
+    """Loads each page in real frames of phone and desktop widths (headless Chrome) and measures the layout."""
+
+    WIDTHS = (320, 390, 768, 1280)
+    PATHS = ("/", "/waitlist/", "/404.html")
+
+    HARNESS = """<!doctype html><meta charset=utf-8><body><pre id=out>pending</pre><script>
+    const widths=%s, paths=%s, results=[]; let todo=widths.length*paths.length;
+    for (const path of paths) for (const w of widths) {
+      const f=document.createElement('iframe'); f.width=w; f.height=900; f.style.border=0; f.src=path;
+      f.onload=()=>{ setTimeout(()=>{ const d=f.contentDocument, e=d.documentElement, b=d.querySelector('.brand');
+        const left=sel=>{const n=d.querySelector(sel);return n?Math.round(n.getBoundingClientRect().left):null};
+        results.push({path, w, scrollWidth:e.scrollWidth, brandHeight:b?b.getBoundingClientRect().height:0,
+          h1Left:left('.hero h1'), leadLeft:left('.hero .lead'), ctaLeft:left('.hero .cta'), artLeft:left('.hero-art')});
+        if(--todo===0) document.getElementById('out').textContent=JSON.stringify(results); },500); };
+      document.body.appendChild(f);
+    }</script>"""
+
+    @classmethod
+    def setUpClass(cls):
+        import http.server, json, socketserver, subprocess, threading
+        harness = (cls.HARNESS % (json.dumps(cls.WIDTHS), json.dumps(cls.PATHS))).encode()
+
+        class Handler(http.server.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **k):
+                super().__init__(*a, directory=str(ROOT), **k)
+
+            def do_GET(self):
+                if self.path == "/__harness.html":
+                    self.send_response(200)
+                    self.send_header("Content-Type", "text/html")
+                    self.end_headers()
+                    self.wfile.write(harness)
+                else:
+                    super().do_GET()
+
+            def log_message(self, *a):
+                pass
+
+        socketserver.TCPServer.allow_reuse_address = True
+        cls.server = socketserver.ThreadingTCPServer(("127.0.0.1", 0), Handler)
+        threading.Thread(target=cls.server.serve_forever, daemon=True).start()
+        url = f"http://127.0.0.1:{cls.server.server_address[1]}/__harness.html"
+        dom = subprocess.run([str(CHROME), "--headless=new", "--disable-gpu", "--virtual-time-budget=20000", "--dump-dom", url],
+                             capture_output=True, text=True, timeout=120).stdout
+        match = re.search(r'<pre id="out">(.*?)</pre>', dom, re.S)
+        import html as htmllib
+        cls.results = json.loads(htmllib.unescape(match.group(1))) if match and match.group(1) != "pending" else []
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+
+    def test_measured_every_page_and_width(self):
+        self.assertEqual(len(self.results), len(self.WIDTHS) * len(self.PATHS))
+
+    def test_no_horizontal_scroll(self):
+        for r in self.results:
+            with self.subTest(path=r["path"], width=r["w"]):
+                self.assertLessEqual(r["scrollWidth"], r["w"])
+
+    def test_hero_text_shares_one_column_beside_the_mascot_on_wide_screens(self):
+        for r in (r for r in self.results if r["path"] == "/" and r["w"] >= 720):
+            with self.subTest(width=r["w"]):
+                self.assertEqual(r["leadLeft"], r["h1Left"], "the intro paragraph is not under the headline")
+                self.assertEqual(r["ctaLeft"], r["h1Left"], "the button is not under the headline")
+                self.assertGreater(r["artLeft"], r["h1Left"], "the mascot should sit to the right of the text")
+
+    def test_the_logo_stays_on_one_line(self):
+        for r in (r for r in self.results if r["path"] == "/"):
+            with self.subTest(width=r["w"]):
+                self.assertLessEqual(r["brandHeight"], 40, "the NovoEu logo wrapped onto two lines")
+
+
 if __name__ == "__main__":
     unittest.main()

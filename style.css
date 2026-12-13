@@ -73,7 +73,7 @@ p { margin: 0 0 12px; text-wrap: pretty; }
 /* Header */
 .site-header { padding: 14px 0; }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.brand { display: inline-flex; align-items: center; gap: 8px; font-family: "Poetsen One", "Nunito", sans-serif; font-size: 1.5rem; color: var(--title); text-decoration: none; }
+.brand { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; font-family: "Poetsen One", "Nunito", sans-serif; font-size: 1.5rem; color: var(--title); text-decoration: none; }
 .brand img { width: 30px; height: 36px; }
 .nav { display: none; gap: 20px; font-weight: 700; }
 .nav a { color: var(--text); text-decoration: none; }
@@ -89,7 +89,7 @@ p { margin: 0 0 12px; text-wrap: pretty; }
   transition: transform .12s ease, box-shadow .12s ease;
 }
 .btn:active { transform: translateY(4px); box-shadow: 0 0 0 var(--brand-depth); }
-.btn-small { min-height: 44px; padding: 0 16px; font-size: .9375rem; }
+.btn-small { min-height: 44px; padding: 0 16px; font-size: .9375rem; white-space: nowrap; }
 
 /* Hero */
 .hero { padding: 16px 0 48px; text-align: center; }
@@ -170,6 +170,13 @@ p { margin: 0 0 12px; text-wrap: pretty; }
 .site-footer .wrap { display: grid; gap: 8px; justify-items: center; text-align: center; }
 .site-footer a { color: var(--muted); }
 
+/* The smallest phones: a tighter header so the logo and the button fit on one line */
+@media (max-width: 360px) {
+  .brand { font-size: 1.25rem; }
+  .brand img { width: 26px; height: 30px; }
+  .btn-small { padding: 0 12px; font-size: .8125rem; letter-spacing: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .btn { transition: none; }
@@ -178,12 +185,12 @@ p { margin: 0 0 12px; text-wrap: pretty; }
 /* Tablet and up */
 @media (min-width: 720px) {
   body { font-size: 1.125rem; }
-  .nav { display: flex; }
   .section { padding: 72px 0; }
   .section > .wrap > h2 { font-size: 2.5rem; }
   .hero { padding: 32px 0 72px; text-align: left; }
-  .hero .wrap { grid-template-columns: minmax(0, 1fr) 280px; align-items: center; gap: 48px; justify-items: start; }
-  .hero-art { order: 2; justify-self: center; }
+  .hero .wrap { grid-template-columns: minmax(0, 1fr) 280px; align-content: center; align-items: center; gap: 16px 48px; justify-items: start; }
+  .hero-art { grid-column: 2; grid-row: 1 / span 3; justify-self: center; }
+  .hero h1, .hero .lead, .hero .cta { grid-column: 1; }
   .hero-art img { width: 260px; }
   .hero h1 { font-size: 3.5rem; }
   .hero .lead { max-width: 38ch; font-size: 1.3125rem; }
@@ -194,3 +201,8 @@ p { margin: 0 0 12px; text-wrap: pretty; }
 }
 
 .not-found-title { font-family: "Poetsen One", "Nunito", sans-serif; font-weight: 400; font-size: 2rem; line-height: 1.15; color: var(--title); }
+
+/* Wide enough for the section links next to the logo and the button */
+@media (min-width: 960px) {
+  .nav { display: flex; }
+}
