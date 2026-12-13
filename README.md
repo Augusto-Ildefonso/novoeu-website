@@ -41,15 +41,17 @@ laid out in two columns on wide screens).
 
    | Type | Name | Value |
    |---|---|---|
-   | A | `novoeu.app.br` (the root) | `185.199.108.153` |
-   | A | root | `185.199.109.153` |
-   | A | root | `185.199.110.153` |
-   | A | root | `185.199.111.153` |
-   | AAAA | root | `2606:50c0:8000::153` |
-   | AAAA | root | `2606:50c0:8001::153` |
-   | AAAA | root | `2606:50c0:8002::153` |
-   | AAAA | root | `2606:50c0:8003::153` |
+   | A | `novoeu.app.br` | `185.199.108.153` |
+   | A | `novoeu.app.br` | `185.199.109.153` |
+   | A | `novoeu.app.br` | `185.199.110.153` |
+   | A | `novoeu.app.br` | `185.199.111.153` |
+   | AAAA | `novoeu.app.br` | `2606:50c0:8000::153` |
+   | AAAA | `novoeu.app.br` | `2606:50c0:8001::153` |
+   | AAAA | `novoeu.app.br` | `2606:50c0:8002::153` |
+   | AAAA | `novoeu.app.br` | `2606:50c0:8003::153` |
    | CNAME | `www` | `augusto-ildefonso.github.io` |
+
+   In the **Name** column type the full domain `novoeu.app.br` for the root records (not the word "root"); `www` for the CNAME.
 
    Source: GitHub's "Managing a custom domain for your GitHub Pages site" (checked 2026-12-13). TTL 300 while testing.
 4. Check: `dig +short novoeu.app.br A`, then wait for GitHub's certificate and tick **Enforce HTTPS** in Pages settings
