@@ -192,6 +192,22 @@ class Copy(unittest.TestCase):
         for word in ("grupos", "tempo de tela", "bloqueio de apps", "bloqueio de aplicativos", "r$", "cronômetro", "lorem"):
             self.assertNotIn(word, text)
 
+    def test_plans_are_a_comparison_table(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        section = re.search(r'<section[^>]*id="planos".*?</section>', html, re.S).group(0)
+        self.assertEqual(len(re.findall(r"<table", section)), 1)
+        self.assertIn("<caption", section)
+        head = re.search(r"<thead>.*?</thead>", section, re.S).group(0)
+        self.assertEqual(re.findall(r'<th scope="col"[^>]*>(.*?)</th>', head, re.S)[1:], ["Grátis", "Pro"])
+        rows = re.findall(r"<tr>(.*?)</tr>", re.search(r"<tbody>.*?</tbody>", section, re.S).group(0), re.S)
+        self.assertGreaterEqual(len(rows), 6)
+        for row in rows:
+            self.assertEqual(len(re.findall(r'<th scope="row"', row)), 1)
+            cells = re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)
+            self.assertEqual(len(cells), 2)
+            for cell in cells:  # a yes/no mark carries text for screen readers, never only a symbol
+                self.assertTrue(re.sub(r"<[^>]+>|&[a-z]+;|[✓✕–—\s]", "", cell), cell)
+
     def test_the_site_calls_the_streak_ofensiva_like_the_app(self):
         for name, page in pages().items():
             metas = " ".join(a.get("content", "") for t, a in page.tags if t == "meta")
