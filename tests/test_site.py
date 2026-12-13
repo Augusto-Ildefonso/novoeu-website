@@ -209,14 +209,16 @@ class Legal(unittest.TestCase):
         text = pages()["privacidade/index.html"].body_text
         for needle in ("LGPD", "CPF", "data de nascimento", "fotos", "Amazon Web Services", "Supabase", "Resend", "Apple",
                        "Google AdMob", "GitHub", "30 dias", "exterior", "não personaliz", "Autoridade Nacional de Proteção de Dados",
-                       "18 anos"):
+                       "18 anos", "em até 15 dias", "encarregado", "não usa cookies", "denúncia", "mecanismos"):
             self.assertIn(needle, text)
         for right in ("confirmação", "acesso", "correção", "eliminação", "portabilidade", "revogação"):
             self.assertIn(right, text)
 
     def test_terms_cover_subscription_ads_health_and_deletion(self):
         text = pages()["termos/index.html"].body_text
-        for needle in ("App Store", "renova", "cancel", "não é aconselhamento", "anúncios", "excluir sua conta", "lei brasileira", "18 anos"):
+        for needle in ("App Store", "renova", "cancel", "não é aconselhamento", "anúncios", "excluir sua conta", "lei brasileira", "18 anos",
+                       "licença", "tolerância zero", "denunciar", "em até 24 horas", "propriedade intelectual",
+                       "Contrato de Licença de Usuário Final", "arrependimento", "bloquear"):
             self.assertIn(needle, text)
 
     def test_support_answers_the_common_questions(self):
