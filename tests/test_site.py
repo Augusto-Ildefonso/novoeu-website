@@ -152,8 +152,9 @@ class SiteLinks(unittest.TestCase):
 
     def test_no_external_resources(self):
         for name, page in pages().items():
-            refs = [a.get("src") for a in page.all("script") + page.all("img") + page.all("iframe")] \
-                + [a.get("href") for a in page.all("link")]
+            # <link rel="canonical"> only names the page's own address; it loads nothing.
+            loading = [a.get("href") for a in page.all("link") if a.get("rel") != "canonical"]
+            refs = [a.get("src") for a in page.all("script") + page.all("img") + page.all("iframe")] + loading
             for ref in filter(None, refs):
                 with self.subTest(page=name, ref=ref):
                     self.assertNotRegex(ref, r"^(https?:)?//", "a page may not load anything from another site")

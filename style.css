@@ -192,3 +192,5 @@ p { margin: 0 0 12px; text-wrap: pretty; }
   .plans { grid-template-columns: repeat(2, 1fr); }
   .site-footer .wrap { grid-auto-flow: column; justify-content: space-between; text-align: left; }
 }
+
+.not-found-title { font-family: "Poetsen One", "Nunito", sans-serif; font-weight: 400; font-size: 2rem; line-height: 1.15; color: var(--title); }
