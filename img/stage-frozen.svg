@@ -1,0 +1,28 @@
+<svg width="240" height="280" viewBox="0 0 240 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Newme Evolution (Batch 2)">
+<g id="Stage=Frozen, Mood=Sleeping">
+<g id="newme-art">
+<path id="Vector" opacity="0.12" d="M120 278C154.242 278 182 274.418 182 270C182 265.582 154.242 262 120 262C85.7583 262 58 265.582 58 270C58 274.418 85.7583 278 120 278Z" fill="black"/>
+<path id="Vector_2" d="M50 200C35.3333 206.667 26 216.667 22 230" stroke="#3E94D1" stroke-width="18" stroke-linecap="round"/>
+<path id="Vector_3" d="M50 200C35.3333 206.667 26 216.667 22 230" stroke="#BDE8FA" stroke-width="10" stroke-linecap="round"/>
+<path id="Vector_4" d="M190 200C204.667 206.667 214 216.667 218 230" stroke="#3E94D1" stroke-width="18" stroke-linecap="round"/>
+<path id="Vector_5" d="M190 200C204.667 206.667 214 216.667 218 230" stroke="#BDE8FA" stroke-width="10" stroke-linecap="round"/>
+<g id="path-1">
+<path id="Vector_6" d="M122 12C128 36 150 52 166 74C186 100 202 128 202 160C202 214 166 254 120 254C74 254 38 214 38 160C38 130 52 108 66 92C74 82 86 76 88 58C98 72 104 76 110 70C120 56 118 32 122 12Z" fill="#BDE8FA" stroke="#3E94D1" stroke-width="6" stroke-linejoin="round"/>
+<path id="Vector_7" d="M56 120C50.6667 140 50.6667 160 56 180" stroke="white" stroke-width="8" stroke-linecap="round"/>
+<path id="Vector_8" d="M60 106.5C62.4853 106.5 64.5 104.485 64.5 102C64.5 99.5147 62.4853 97.5 60 97.5C57.5147 97.5 55.5 99.5147 55.5 102C55.5 104.485 57.5147 106.5 60 106.5Z" fill="white"/>
+</g>
+<g id="face">
+<path id="Vector_9" d="M106 214C115.333 218 124.667 218 134 214" stroke="#2B6FA8" stroke-width="4.5" stroke-linecap="round"/>
+</g>
+<path id="eye-closed" d="M80 180C86 189 102 189 108 180" stroke="#2B6FA8" stroke-width="5" stroke-linecap="round"/>
+<path id="eye-closed_2" d="M132 180C138 189 154 189 160 180" stroke="#2B6FA8" stroke-width="5" stroke-linecap="round"/>
+<path id="snowflake" d="M212.5 109V131M222 114.5L203 125.5M222 125.5L203 114.5" stroke="#7CC8F2" stroke-width="3" stroke-linecap="round"/>
+<path id="snowflake_2" d="M24.8 141V159M32.6 145.5L17 154.5M32.6 154.5L17 145.5" stroke="#7CC8F2" stroke-width="3" stroke-linecap="round"/>
+<path id="snowflake_3" d="M188.8 25V43M196.6 29.5L181 38.5M196.6 38.5L181 29.5" stroke="#7CC8F2" stroke-width="3" stroke-linecap="round"/>
+<path id="glint" d="M84 125.2L92 112L100 134L84 125.2Z" fill="white" fill-opacity="0.55"/>
+<path id="glint_2" d="M148 106.8L155 96L162 114L148 106.8Z" fill="white" fill-opacity="0.55"/>
+</g>
+</g>
+</g>
+</svg>

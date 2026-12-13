@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="illustration">
+<path id="Vector" d="M47 72C55.6667 66.6667 64 66.6667 72 72C80 77.3333 88 77.3333 96 72C104 66.6667 109.667 66.6667 113 72L108 136C107.333 142.667 104 146 98 146H62C56 146 52.6667 142.667 52 136L47 72Z" fill="#23D1F6"/>
+<path id="Vector_2" opacity="0.4" d="M52 100C61.3333 96 70.6667 96 80 100C89.3333 104 98.6667 104 108 100V136C107.333 142.667 104 146 98 146H62C56 146 52.6667 142.667 52 136V100Z" fill="#009FD7"/>
+<path id="Vector_3" d="M42 34H118L108 136C107.333 142.667 104 146 98 146H62C56 146 52.6667 142.667 52 136L42 34Z" fill="#E6F9FF" fill-opacity="0.25" stroke="#2A2A2A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector_4" opacity="0.85" d="M58 46L62 90" stroke="white" stroke-width="6" stroke-linecap="round"/>
+<path id="Vector_5" opacity="0.85" d="M90 97C92.7614 97 95 94.7614 95 92C95 89.2386 92.7614 87 90 87C87.2386 87 85 89.2386 85 92C85 94.7614 87.2386 97 90 97Z" fill="white"/>
+<path id="Vector_6" opacity="0.85" d="M100 115.5C101.933 115.5 103.5 113.933 103.5 112C103.5 110.067 101.933 108.5 100 108.5C98.067 108.5 96.5 110.067 96.5 112C96.5 113.933 98.067 115.5 100 115.5Z" fill="white"/>
+<path id="Vector_7" opacity="0.85" d="M76 121C77.6569 121 79 119.657 79 118C79 116.343 77.6569 115 76 115C74.3431 115 73 116.343 73 118C73 119.657 74.3431 121 76 121Z" fill="white"/>
+<path id="Vector_8" d="M100 34L112 8L124 14" stroke="#2A2A2A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

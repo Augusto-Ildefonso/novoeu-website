@@ -1,0 +1,186 @@
+/* NovoEu website theme. Mobile first: the base rules are the phone layout; wider screens add on top with min-width.
+   Colors mirror the app's asset catalog (BgBase, BgSurface, BorderDefault, TextTitle, BrandYellow, ...). */
+
+@font-face { font-family: "Nunito"; font-weight: 400; src: url("/fonts/Nunito-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Nunito"; font-weight: 700; src: url("/fonts/Nunito-Bold.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Nunito"; font-weight: 800; src: url("/fonts/Nunito-ExtraBold.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Poetsen One"; font-weight: 400; src: url("/fonts/PoetsenOne-Regular.ttf") format("truetype"); font-display: swap; }
+
+:root {
+  --bg: #fff8eb;
+  --surface: #ffffff;
+  --sunken: #f3e9d5;
+  --border: #e8dcc4;
+  --depth: #e8dcc4;
+  --title: #a00100;
+  --ink: #2a2a2a;
+  --text: #5a5a5a;
+  --muted: #6b6b6b;
+  --brand: #ffc11f;
+  --brand-depth: #d99a00;
+  --on-brand: #2a2a2a;
+  --orange: #fd640d;
+  --blue: #22d1f6;
+  --green: #3cbd4f;
+  --tile: #fff0d5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1d1d1d;
+    --surface: #2b2b2b;
+    --sunken: #242424;
+    --border: #3b3b3b;
+    --depth: #131313;
+    --title: #ff895c;
+    --ink: #f5f5f5;
+    --text: #bcbcbc;
+    --muted: #a3a3a3;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 16px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--title); text-underline-offset: 3px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p { margin: 0 0 12px; text-wrap: pretty; }
+
+:focus-visible { outline: 3px solid var(--title); outline-offset: 3px; border-radius: 6px; }
+
+.skip-link {
+  position: absolute; left: 12px; top: -100px; z-index: 10;
+  padding: 10px 16px; background: var(--brand); color: var(--on-brand); font-weight: 800; border-radius: 12px; text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+
+/* Layout */
+.wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-left)); }
+.section { padding: 48px 0; }
+.section + .section { border-top: 2px solid var(--border); }
+.section > .wrap > h2 { font-family: "Poetsen One", "Nunito", sans-serif; font-weight: 400; font-size: 1.875rem; line-height: 1.15; color: var(--title); margin-bottom: 10px; }
+.intro { max-width: 60ch; margin-bottom: 24px; font-size: 1.125rem; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+
+/* Header */
+.site-header { padding: 14px 0; }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; font-family: "Poetsen One", "Nunito", sans-serif; font-size: 1.5rem; color: var(--title); text-decoration: none; }
+.brand img { width: 30px; height: 36px; }
+.nav { display: none; gap: 20px; font-weight: 700; }
+.nav a { color: var(--text); text-decoration: none; }
+.nav a:hover { color: var(--title); text-decoration: underline; }
+
+/* The app's chunky 3D button: 52px tall, 16px radius, solid depth edge, sinks when pressed. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0 24px;
+  font: inherit; font-weight: 800; font-size: 1.0625rem; letter-spacing: .02em; text-transform: uppercase; text-decoration: none;
+  color: var(--on-brand); background: var(--brand);
+  border: 0; border-radius: 16px; box-shadow: 0 4px 0 var(--brand-depth);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn:active { transform: translateY(4px); box-shadow: 0 0 0 var(--brand-depth); }
+.btn-small { min-height: 44px; padding: 0 16px; font-size: .9375rem; }
+
+/* Hero */
+.hero { padding: 16px 0 48px; text-align: center; }
+.hero .wrap { display: grid; gap: 16px; justify-items: center; }
+.hero-art img { width: 168px; margin: 0 auto; }
+.hero h1 { font-family: "Poetsen One", "Nunito", sans-serif; font-weight: 400; font-size: 2.5rem; line-height: 1.1; color: var(--title); }
+.hero .lead { max-width: 34ch; margin: 0; font-size: 1.1875rem; }
+.cta { display: grid; gap: 12px; justify-items: center; margin-top: 8px; }
+.pill {
+  display: inline-block; padding: 4px 14px; font-weight: 800; font-size: .875rem;
+  color: var(--ink); background: var(--sunken); border: 2px solid var(--border); border-radius: 999px;
+}
+
+/* Cards */
+.card {
+  background: var(--surface); border: 2px solid var(--border); border-radius: 24px; box-shadow: 0 4px 0 var(--depth);
+  padding: 20px; text-align: left;
+}
+.card h3 { font-weight: 800; font-size: 1.25rem; line-height: 1.25; color: var(--ink); margin-bottom: 6px; }
+.card p:last-child { margin-bottom: 0; }
+
+/* How it works */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; counter-reset: step; }
+.steps li { counter-increment: step; }
+.steps li::before {
+  content: counter(step); display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 10px;
+  font-family: "Poetsen One", "Nunito", sans-serif; font-size: 1.5rem; color: var(--on-brand);
+  background: var(--brand); border-radius: 50%; box-shadow: 0 3px 0 var(--brand-depth);
+}
+
+/* Habit types */
+.habit { text-align: center; }
+.habit .tile { display: grid; place-items: center; width: 112px; height: 112px; margin: 0 auto 10px; background: var(--tile); border-radius: 24px; }
+.habit .tile img { width: 88px; height: 88px; object-fit: contain; }
+.habit h3 { font-size: 1.125rem; }
+.habit p { font-size: .9375rem; }
+
+/* Newme stages */
+.stages { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
+.stage { text-align: center; padding: 14px 8px; }
+.stage img { width: 84px; height: 98px; margin: 0 auto 8px; object-fit: contain; }
+.stage strong { display: block; color: var(--ink); font-weight: 800; }
+.stage span { font-size: .875rem; color: var(--muted); }
+
+/* XP and badges */
+.stat { text-align: center; }
+.stat b { display: block; font-family: "Poetsen One", "Nunito", sans-serif; font-weight: 400; font-size: 2.25rem; line-height: 1.1; color: var(--title); }
+.badges { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+.badges li { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--surface); border: 2px solid var(--border); border-radius: 18px; font-weight: 700; color: var(--ink); }
+.badges img { width: 36px; height: 36px; flex: none; }
+
+/* Plans */
+.plans { display: grid; gap: 16px; }
+.plan h3 { font-family: "Poetsen One", "Nunito", sans-serif; font-weight: 400; font-size: 1.5rem; color: var(--title); }
+.plan ul { margin: 12px 0 0; padding-left: 1.2em; }
+.plan li { margin-bottom: 6px; }
+.plan-pro { border-color: var(--brand); box-shadow: 0 4px 0 var(--brand-depth); }
+
+/* FAQ (no JavaScript: native details) */
+.faq details { background: var(--surface); border: 2px solid var(--border); border-radius: 18px; margin-bottom: 12px; }
+.faq summary { cursor: pointer; padding: 14px 18px; font-weight: 800; color: var(--ink); }
+.faq details[open] summary { color: var(--title); }
+.faq details p { margin: 0; padding: 0 18px 16px; }
+
+/* Closing call to action and footer */
+.final { text-align: center; }
+.final .wrap { display: grid; gap: 14px; justify-items: center; }
+.final img { width: 132px; }
+.site-footer { padding: 28px 0 40px; border-top: 2px solid var(--border); font-size: .9375rem; color: var(--muted); }
+.site-footer .wrap { display: grid; gap: 8px; justify-items: center; text-align: center; }
+.site-footer a { color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}
+
+/* Tablet and up */
+@media (min-width: 720px) {
+  body { font-size: 1.125rem; }
+  .nav { display: flex; }
+  .section { padding: 72px 0; }
+  .section > .wrap > h2 { font-size: 2.5rem; }
+  .hero { padding: 32px 0 72px; text-align: left; }
+  .hero .wrap { grid-template-columns: minmax(0, 1fr) 280px; align-items: center; gap: 48px; justify-items: start; }
+  .hero-art { order: 2; justify-self: center; }
+  .hero-art img { width: 260px; }
+  .hero h1 { font-size: 3.5rem; }
+  .hero .lead { max-width: 38ch; font-size: 1.3125rem; }
+  .cta { justify-items: start; }
+  .steps { grid-template-columns: repeat(3, 1fr); }
+  .plans { grid-template-columns: repeat(2, 1fr); }
+  .site-footer .wrap { grid-auto-flow: column; justify-content: space-between; text-align: left; }
+}
