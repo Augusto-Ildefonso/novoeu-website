@@ -280,7 +280,8 @@ class Layout(unittest.TestCase):
         while(walker.nextNode()){ const n=walker.currentNode; const tag=n.parentElement.tagName; if(tag==='SCRIPT'||tag==='STYLE'||tag==='TITLE') continue;
           for(const m of n.nodeValue.matchAll(/\\S+/g)){ if(m[0].includes('-')) continue; const r=d.createRange(); r.setStart(n,m.index); r.setEnd(n,m.index+m[0].length);
             const tops=new Set([...r.getClientRects()].map(x=>Math.round(x.top/4))); if(tops.size>1) broken.push(m[0]); } }
-        results.push({path, w, broken:broken.slice(0,6), scrollWidth:e.scrollWidth, brandHeight:b?b.getBoundingClientRect().height:0,
+        const gaps=[...d.querySelectorAll('.section > .wrap > p')].map(p=>{const c=p.parentElement, cs=getComputedStyle(c); return Math.round(c.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-p.getBoundingClientRect().width)});
+        results.push({path, w, introGap:gaps.length?Math.max(...gaps):0, broken:broken.slice(0,6), scrollWidth:e.scrollWidth, brandHeight:b?b.getBoundingClientRect().height:0,
           h1Left:left('.hero h1'), leadLeft:left('.hero .lead'), ctaLeft:left('.hero .cta'), artLeft:left('.hero-art')});
         if(--todo===0) document.getElementById('out').textContent=JSON.stringify(results); };
       wait(); };
@@ -336,6 +337,11 @@ class Layout(unittest.TestCase):
                 self.assertEqual(r["leadLeft"], r["h1Left"], "the intro paragraph is not under the headline")
                 self.assertEqual(r["ctaLeft"], r["h1Left"], "the button is not under the headline")
                 self.assertGreater(r["artLeft"], r["h1Left"], "the mascot should sit to the right of the text")
+
+    def test_paragraphs_under_a_title_span_the_full_width_of_the_cards(self):
+        for r in (r for r in self.results if r["path"] == "/"):
+            with self.subTest(width=r["w"]):
+                self.assertLessEqual(r["introGap"], 1, "a paragraph stops short of the edge the cards reach")
 
     def test_no_word_is_broken_in_the_middle(self):
         for r in self.results:
