@@ -192,6 +192,14 @@ class Copy(unittest.TestCase):
         for word in ("grupos", "tempo de tela", "bloqueio de apps", "bloqueio de aplicativos", "r$", "cronômetro", "lorem"):
             self.assertNotIn(word, text)
 
+    def test_the_site_calls_the_streak_ofensiva_like_the_app(self):
+        for name, page in pages().items():
+            metas = " ".join(a.get("content", "") for t, a in page.tags if t == "meta")
+            text = (page.body_text + " " + metas).lower()
+            with self.subTest(page=name):
+                self.assertNotIn("streak", text)
+                self.assertNotIn("sequência", text)
+
     def test_home_does_not_link_pages_that_do_not_exist_yet(self):
         hrefs = [a.get("href") for a in pages()["index.html"].all("a")]
         for later in ("/privacidade/", "/termos/", "/suporte/"):
