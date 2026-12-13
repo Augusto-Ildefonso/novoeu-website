@@ -175,6 +175,63 @@ class SiteLinks(unittest.TestCase):
         self.assertIn("/", hrefs)
 
 
+class Legal(unittest.TestCase):
+    """The privacy policy, the terms and the support page. Their claims come from how the app and the server really work
+    (account deletion, backups, processors), so a change there needs a change here."""
+
+    PAGES = {"privacidade/index.html": "Política de Privacidade", "termos/index.html": "Termos de Uso", "suporte/index.html": "Suporte"}
+    OWNER = "Augusto Fernandes Ildefonso"
+    CONTACT = "support@novoeu.app.br"
+
+    def test_pages_exist_in_the_sitemap_and_the_footer(self):
+        sitemap = (ROOT / "sitemap.xml").read_text()
+        hrefs = [a.get("href") for a in pages()["index.html"].all("a")]
+        for path in self.PAGES:
+            url = "/" + path.removesuffix("index.html")
+            self.assertIn(path, pages())
+            self.assertIn("https://novoeu.app.br" + url, sitemap)
+            self.assertEqual(hrefs.count(url), 1)
+
+    def test_each_page_names_the_owner_the_contact_and_the_date(self):
+        for path, title in self.PAGES.items():
+            page = pages()[path]
+            with self.subTest(page=path):
+                self.assertEqual([t for t, _ in page.tags].count("h1"), 1)
+                self.assertIn(title.lower(), page.body_text.lower())
+                self.assertIn(self.CONTACT, page.body_text)
+                self.assertRegex(page.body_text, r"Atualizado em \d{1,2} de \w+ de 20\d\d")
+                mails = {a["href"] for a in page.all("a") if a.get("href", "").startswith("mailto:")}
+                self.assertEqual(mails, {"mailto:" + self.CONTACT})
+        for path in ("privacidade/index.html", "termos/index.html"):
+            self.assertIn(self.OWNER, pages()[path].body_text)
+
+    def test_privacy_policy_covers_what_the_law_and_the_stores_ask(self):
+        text = pages()["privacidade/index.html"].body_text
+        for needle in ("LGPD", "CPF", "data de nascimento", "fotos", "Amazon Web Services", "Supabase", "Resend", "Apple",
+                       "Google AdMob", "GitHub", "30 dias", "exterior", "não personaliz", "Autoridade Nacional de Proteção de Dados",
+                       "18 anos"):
+            self.assertIn(needle, text)
+        for right in ("confirmação", "acesso", "correção", "eliminação", "portabilidade", "revogação"):
+            self.assertIn(right, text)
+
+    def test_terms_cover_subscription_ads_health_and_deletion(self):
+        text = pages()["termos/index.html"].body_text
+        for needle in ("App Store", "renova", "cancel", "não é aconselhamento", "anúncios", "excluir sua conta", "lei brasileira", "18 anos"):
+            self.assertIn(needle, text)
+
+    def test_support_answers_the_common_questions(self):
+        text = pages()["suporte/index.html"].body_text.lower()
+        for needle in ("esqueci minha senha", "excluir minha conta", "cancelar a assinatura", "bloquear", "privacidade"):
+            self.assertIn(needle, text)
+
+    def test_no_price_and_no_tracking_promises_we_cannot_keep(self):
+        for path in self.PAGES:
+            text = pages()[path].body_text.lower()
+            with self.subTest(page=path):
+                for word in ("r$", "100% seguro", "à prova de", "nunca será vazado"):
+                    self.assertNotIn(word, text)
+
+
 class Copy(unittest.TestCase):
     SECTIONS = ["o-que-e", "como-funciona", "habitos", "newme", "xp", "amigos", "planos", "faq"]
 
@@ -314,7 +371,7 @@ class Layout(unittest.TestCase):
     """Loads each page in real frames of phone and desktop widths (headless Chrome) and measures the layout."""
 
     WIDTHS = (320, 390, 768, 1024, 1280, 1440)
-    PATHS = ("/", "/waitlist/", "/404.html")
+    PATHS = ("/", "/waitlist/", "/404.html", "/privacidade/", "/termos/", "/suporte/")
 
     HARNESS = """<!doctype html><meta charset=utf-8><body><pre id=out>pending</pre><script>
     const widths=%s, paths=%s, results=[]; let todo=widths.length*paths.length;

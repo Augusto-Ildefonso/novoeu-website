@@ -15,9 +15,11 @@ GitHub Pages from the root of the `main` branch. Everything is in Portuguese (pt
 | `404.html`, `robots.txt`, `sitemap.xml` | Standard site files |
 | `tests/test_site.py` | The checks |
 
-**Not here yet:** `/privacidade/`, `/termos/`, `/suporte/` (they need the owner's name and contact e-mail, and a legal
-review). When a page is added: create `<name>/index.html`, add it to `sitemap.xml`, and add **one** link to it in the
-footer of `index.html` (the checks require exactly one link once the page exists, and none before).
+**Legal pages (draft, on branch `feat/legal-pages` until reviewed):** `/privacidade/`, `/termos/`, `/suporte/`. Drafted 2026-12-13 from how the
+app and the server really work (data kept, deletion, 30-day backups, processors, 18+ only). **They are not legal advice: have a lawyer review them
+before merging to `main`** (merging publishes them). The contact is `support@novoeu.app.br` (a Resend inbox, read in the Resend dashboard).
+If the app or the server changes what it collects or keeps, change these pages and the date at the top. The checks (`Legal` in `tests/test_site.py`)
+require the owner's name, the contact, the processors, the LGPD rights and the 18+ rule.
 
 ## Preview and checks
 ```bash
