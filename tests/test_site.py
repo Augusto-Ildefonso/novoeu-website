@@ -221,6 +221,11 @@ class Legal(unittest.TestCase):
                        "Contrato de Licença de Usuário Final", "arrependimento", "bloquear"):
             self.assertIn(needle, text)
 
+    def test_the_waitlist_tells_what_the_email_is_for_and_links_the_policy(self):
+        page = pages()["waitlist/index.html"]
+        self.assertIn("/privacidade/", [a.get("href") for a in page.all("a")])
+        self.assertIn("só para avisar", page.body_text)
+
     def test_support_answers_the_common_questions(self):
         text = pages()["suporte/index.html"].body_text.lower()
         for needle in ("esqueci minha senha", "excluir minha conta", "cancelar a assinatura", "bloquear", "privacidade"):
