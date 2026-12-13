@@ -205,6 +205,22 @@ class Copy(unittest.TestCase):
         self.assertEqual((ROOT / "img/favicon.svg").read_bytes(), (ROOT / "img/stage-3.svg").read_bytes())
         self.assertTrue((ROOT / "img/apple-touch-icon.png").exists())
 
+    def test_every_browser_gets_the_icon(self):
+        # Safari and older browsers ignore SVG icons and ask for /favicon.ico: it must exist, with the usual sizes.
+        from PIL import Image
+
+        ico = Image.open(ROOT / "favicon.ico")
+        self.assertEqual(ico.format, "ICO")
+        self.assertTrue({(16, 16), (32, 32), (48, 48)} <= set(ico.info["sizes"]))
+        png = Image.open(ROOT / "img/favicon-32.png")
+        self.assertEqual(png.size, (32, 32))
+        for name, page in pages().items():
+            with self.subTest(page=name):
+                icons = {a.get("href"): a for t, a in page.tags if t == "link" and a.get("rel") == "icon"}
+                self.assertIn("/img/favicon.svg", icons)
+                self.assertEqual(icons["/img/favicon-32.png"].get("sizes"), "32x32")
+                self.assertIn("/favicon.ico", [a.get("href") for t, a in page.tags if t == "link" and a.get("rel") == "shortcut icon"])
+
     def test_open_graph_image_exists(self):
         metas = {a.get("property"): a.get("content") for a in pages()["index.html"].all("meta") if a.get("property")}
         image = metas.get("og:image", "")
