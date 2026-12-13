@@ -139,7 +139,15 @@ p { margin: 0 0 12px; text-wrap: pretty; }
 .stat b { display: block; font-family: "Poetsen One", "Nunito", sans-serif; font-weight: 400; font-size: 2.25rem; line-height: 1.1; color: var(--title); }
 .badges { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
 .badges li { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--surface); border: 2px solid var(--border); border-radius: 18px; font-weight: 700; color: var(--ink); }
-.badges img { width: 36px; height: 36px; flex: none; }
+.medal { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; }
+.medal img { width: 24px; height: 24px; }
+.medal-green { background: var(--green); box-shadow: 0 3px 0 #2a8f38; }
+.medal-orange { background: var(--orange); box-shadow: 0 3px 0 #c24400; }
+.medal-yellow { background: var(--brand); box-shadow: 0 3px 0 var(--brand-depth); }
+.medal-blue { background: var(--blue); box-shadow: 0 3px 0 #009fd6; }
+.grid-spaced { margin-top: 16px; }
+.intro-spaced { margin-top: 24px; }
+.note { margin-top: 16px; }
 
 /* Plans */
 .plans { display: grid; gap: 16px; }

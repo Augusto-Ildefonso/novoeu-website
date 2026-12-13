@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NovoEu: entre na lista de testes</title>
+  <meta name="description" content="Entre na lista de espera e teste o NovoEu, o app que transforma seus hábitos em jogo.">
+  <meta name="theme-color" content="#FFF8EC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1D1D1D" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="/fonts/Nunito-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+  <link rel="stylesheet" href="/waitlist/style.css">
+</head>
+<body>
+  <main class="page">
+    <a class="back" href="/">← Voltar para o início</a>
+    <img class="mascot" src="/img/newme-happy.svg" alt="Newme, a chama mascote do NovoEu" width="228" height="266">
+
+    <h1 class="title">Construa o seu novo eu</h1>
+    <p class="lead">O NovoEu transforma seus hábitos em jogo. Cuide do Newme, mantenha sua sequência e suba de nível com os amigos.</p>
+
+    <form class="card" id="form" novalidate>
+      <h2 class="card-title">Quero testar o app</h2>
+      <p class="card-text">Entre na lista e avisamos quando abrirmos novas vagas no TestFlight.</p>
+
+      <label class="field">
+        <span>Nome <small>(opcional)</small></span>
+        <input type="text" name="name" autocomplete="given-name" maxlength="100" placeholder="Como podemos te chamar?">
+      </label>
+
+      <label class="field">
+        <span>E-mail</span>
+        <input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="voce@exemplo.com">
+      </label>
+
+      <!-- Honeypot: real people never see or fill this. -->
+      <div class="hp" aria-hidden="true">
+        <label>Site <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <p class="message" id="message" role="status" aria-live="polite"></p>
+
+      <button class="btn" id="submit" type="submit">Entrar na lista</button>
+      <p class="hint">Para testar, você vai precisar de um iPhone com o app TestFlight. Qualquer e-mail serve, não precisa ser iCloud.</p>
+    </form>
+
+    <section class="success" id="success" hidden>
+      <img class="mascot" src="/img/newme-celebrating.svg" alt="" width="228" height="266">
+      <h2 class="card-title">Você está na lista!</h2>
+      <p class="card-text">Assim que abrirmos uma vaga, mandamos o convite para o seu e-mail.</p>
+    </section>
+
+    <footer class="footer">© NovoEu · <a href="/">Início</a></footer>
+  </main>
+
+  <script src="/waitlist/config.js"></script>
+  <script src="/waitlist/app.js"></script>
+</body>
+</html>

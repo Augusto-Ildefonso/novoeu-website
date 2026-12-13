@@ -188,7 +188,7 @@ class Copy(unittest.TestCase):
 
     def test_home_denylist(self):
         text = pages()["index.html"].body_text.lower()
-        for word in ("grupos", "bloqueio", "r$", "cronômetro", "lorem"):
+        for word in ("grupos", "tempo de tela", "bloqueio de apps", "bloqueio de aplicativos", "r$", "cronômetro", "lorem"):
             self.assertNotIn(word, text)
 
     def test_home_does_not_link_pages_that_do_not_exist_yet(self):
