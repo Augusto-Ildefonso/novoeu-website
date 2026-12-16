@@ -17,8 +17,8 @@ GitHub Pages from the root of the `main` branch. Everything is in Portuguese (pt
 
 **Legal pages:** `/privacidade/`, `/termos/`, `/suporte/`. They are the **clean text of the lawyer's review of 2026-12-14**
 (`NovoEu_*_Revisao_Marcada.pdf` in the project root), without his markup or his internal pending lists, plus a few factual
-adjustments where his text would promise something the product does not do yet (see `front-end/NovoEu/.claude/plans/legal-review-changes-plan.md`:
-the CPF is still asked at sign-up, the separate consent for sensitive data has no screen, and the international-transfer table is
+adjustments where his text would promise something the product does not do yet (see `front-end/NovoEu/.claude/plans/legal-review-changes-plan.md`; the CPF is no longer asked, so his no-CPF wording applies:
+the separate consent for sensitive data has no screen, and the international-transfer table is
 not filled in). When the product changes what it collects or keeps, change these pages and the date, and bump `TERMS_VERSION` in
 the back end (everybody then accepts again). The checks (`Legal` in `tests/test_site.py`) fail if the lawyer's markup comes back, if a claim
 he removed returns, or if a page promises what the app does not do.

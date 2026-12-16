@@ -240,15 +240,19 @@ class Legal(unittest.TestCase):
                 for removed in ("até 24 horas", "anonimizamos", "em até 15 dias", "tolerância zero", "para sempre", "suporte da Apple"):
                     self.assertNotIn(removed, text)
 
-    def test_the_pages_do_not_promise_what_the_app_does_not_do_yet(self):
-        """CPF is still asked at sign-up, so the pages must not say it is not; no 'confirmação de e-mail' exists."""
+    def test_the_pages_say_the_cpf_is_not_asked(self):
+        """The CPF was removed from the app and the server (2026-12-16): the pages must not describe it as collected."""
         privacy = pages()["privacidade/index.html"].body_text
         terms = pages()["termos/index.html"].body_text
-        self.assertNotIn("O CPF não será solicitado", privacy)
-        self.assertNotIn("não utilizará o CPF", privacy)
-        self.assertNotIn("sem exigência geral de CPF", terms)
-        self.assertNotIn("confirmação de e-mail", privacy + terms)
-        self.assertNotIn("funcionalidade disponibilizada no aplicativo", privacy)  # consent revocation has no screen yet
+        self.assertIn("não solicita nem utiliza o CPF", privacy)
+        self.assertIn("sem exigência geral de CPF", terms)
+        for text in (privacy, terms):
+            self.assertNotIn("exigido atualmente", text)
+            self.assertNotIn("por isso pedimos o CPF", text)
+            self.assertNotIn("confirmação de e-mail", text)  # no such check exists
+            self.assertNotIn("funcionalidade disponibilizada no aplicativo", text)  # consent revocation has no screen yet
+        # the one place that may name the CPF in the data list is the sentence that says it is not collected
+        self.assertNotRegex(privacy.split("3. Quais dados pessoais tratamos")[1].split("Dados pessoais sensíveis")[0], r"nome, data de nascimento, CPF")
 
     def test_the_waitlist_tells_what_the_email_is_for_and_links_the_policy(self):
         page = pages()["waitlist/index.html"]
