@@ -207,19 +207,48 @@ class Legal(unittest.TestCase):
 
     def test_privacy_policy_covers_what_the_law_and_the_stores_ask(self):
         text = pages()["privacidade/index.html"].body_text
-        for needle in ("LGPD", "CPF", "data de nascimento", "fotos", "Amazon Web Services", "Supabase", "Resend", "Apple",
-                       "Google AdMob", "GitHub", "30 dias", "exterior", "não personaliz", "Autoridade Nacional de Proteção de Dados",
-                       "18 anos", "em até 15 dias", "encarregado", "não usa cookies", "denúncia", "mecanismos"):
+        for needle in ("LGPD", "CPF", "data de nascimento", "fotografias", "Amazon Web Services", "Supabase", "Resend", "Apple",
+                       "Google AdMob", "GitHub", "30 (trinta) dias", "fora do Brasil", "não personalizados",
+                       "Autoridade Nacional de Proteção de Dados", "18 (dezoito) anos", "encarregado", "Resolução CD/ANPD",
+                       "dados pessoais sensíveis", "art. 11", "art. 19", "Denúncias e moderação"):
             self.assertIn(needle, text)
-        for right in ("confirmação", "acesso", "correção", "eliminação", "portabilidade", "revogação"):
+        for right in ("confirmação da existência de tratamento", "acesso", "correção", "eliminação", "portabilidade", "revogação"):
             self.assertIn(right, text)
 
-    def test_terms_cover_subscription_ads_health_and_deletion(self):
+    def test_terms_cover_subscription_ads_health_moderation_and_deletion(self):
         text = pages()["termos/index.html"].body_text
-        for needle in ("App Store", "renova", "cancel", "não é aconselhamento", "anúncios", "excluir sua conta", "lei brasileira", "18 anos",
-                       "licença", "tolerância zero", "denunciar", "em até 24 horas", "propriedade intelectual",
-                       "Contrato de Licença de Usuário Final", "arrependimento", "bloquear"):
+        for needle in ("App Store", "renova automaticamente", "cancelamento", "Não constitui aconselhamento", "Anúncios",
+                       "excluir sua conta", "legislação brasileira", "18 (dezoito) anos", "licença não exclusiva",
+                       "Como denunciar", "10 (dez) dias úteis", "Propriedade intelectual", "direito de arrependimento",
+                       "bloquear", "Restaurar compras", "consentimento específico"):
             self.assertIn(needle, text)
+
+    def test_the_pages_are_the_clean_text_of_the_lawyers_review(self):
+        """The reviewed drafts carry markup and internal notes ("NÃO PUBLICAR", "EXCLUIR", pending lists, [fields]): none of it is published."""
+        for path in ("privacidade/index.html", "termos/index.html", "suporte/index.html"):
+            text = pages()[path].body_text
+            with self.subTest(page=path):
+                for forbidden in ("NÃO PUBLICAR", "EXCLUIR:", "MINUTA", "PENDÊNCIAS", "USO INTERNO", "LEGENDA", "[Informar", "[Confirmar", "ATENÇÃO:"):
+                    self.assertNotIn(forbidden, text)
+                self.assertNotRegex(text, r"\[[A-Za-zÀ-ú]")  # a [field] left to fill
+
+    def test_claims_the_lawyer_removed_are_gone(self):
+        """He struck these promises: the product does not keep them as written (a fixed 24 hours, "anonimizamos", a 15-day deadline)."""
+        for path in ("privacidade/index.html", "termos/index.html", "suporte/index.html"):
+            text = pages()[path].body_text
+            with self.subTest(page=path):
+                for removed in ("até 24 horas", "anonimizamos", "em até 15 dias", "tolerância zero", "para sempre", "suporte da Apple"):
+                    self.assertNotIn(removed, text)
+
+    def test_the_pages_do_not_promise_what_the_app_does_not_do_yet(self):
+        """CPF is still asked at sign-up, so the pages must not say it is not; no 'confirmação de e-mail' exists."""
+        privacy = pages()["privacidade/index.html"].body_text
+        terms = pages()["termos/index.html"].body_text
+        self.assertNotIn("O CPF não será solicitado", privacy)
+        self.assertNotIn("não utilizará o CPF", privacy)
+        self.assertNotIn("sem exigência geral de CPF", terms)
+        self.assertNotIn("confirmação de e-mail", privacy + terms)
+        self.assertNotIn("funcionalidade disponibilizada no aplicativo", privacy)  # consent revocation has no screen yet
 
     def test_the_waitlist_tells_what_the_email_is_for_and_links_the_policy(self):
         page = pages()["waitlist/index.html"]
@@ -277,8 +306,8 @@ class Copy(unittest.TestCase):
             metas = " ".join(a.get("content", "") for t, a in page.tags if t == "meta")
             text = (page.body_text + " " + metas).lower()
             with self.subTest(page=name):
-                self.assertNotIn("streak", text)
-                self.assertNotIn("sequência", text)
+                self.assertNotRegex(text, r"(?<![a-zà-ú])streak")
+                self.assertNotRegex(text, r"(?<![a-zà-ú])sequência")  # not "consequência"
 
     def test_home_does_not_link_pages_that_do_not_exist_yet(self):
         hrefs = [a.get("href") for a in pages()["index.html"].all("a")]
