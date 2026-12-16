@@ -210,7 +210,8 @@ class Legal(unittest.TestCase):
         for needle in ("LGPD", "CPF", "data de nascimento", "fotografias", "Amazon Web Services", "Supabase", "Resend", "Apple",
                        "Google AdMob", "GitHub", "30 (trinta) dias", "fora do Brasil", "não personalizados",
                        "Autoridade Nacional de Proteção de Dados", "18 (dezoito) anos", "encarregado", "Resolução CD/ANPD",
-                       "dados pessoais sensíveis", "art. 11", "art. 19", "Denúncias e moderação", "link para sair da lista"):
+                       "dados pessoais sensíveis", "art. 11", "art. 19", "Denúncias e moderação", "link para sair da lista",
+                       "Perfil, Privacidade", "confirmação específica de que os amigos"):
             self.assertIn(needle, text)
         for right in ("confirmação da existência de tratamento", "acesso", "correção", "eliminação", "portabilidade", "revogação"):
             self.assertIn(right, text)
@@ -250,7 +251,6 @@ class Legal(unittest.TestCase):
             self.assertNotIn("exigido atualmente", text)
             self.assertNotIn("por isso pedimos o CPF", text)
             self.assertNotIn("confirmação de e-mail", text)  # no such check exists
-            self.assertNotIn("funcionalidade disponibilizada no aplicativo", text)  # consent revocation has no screen yet
         # the one place that may name the CPF in the data list is the sentence that says it is not collected
         self.assertNotRegex(privacy.split("3. Quais dados pessoais tratamos")[1].split("Dados pessoais sensíveis")[0], r"nome, data de nascimento, CPF")
 
