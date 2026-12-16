@@ -211,7 +211,8 @@ class Legal(unittest.TestCase):
                        "Google AdMob", "GitHub", "30 (trinta) dias", "fora do Brasil", "não personalizados",
                        "Autoridade Nacional de Proteção de Dados", "18 (dezoito) anos", "encarregado", "Resolução CD/ANPD",
                        "dados pessoais sensíveis", "art. 11", "art. 19", "Denúncias e moderação", "link para sair da lista",
-                       "Perfil, Privacidade", "confirmação específica de que os amigos"):
+                       "Perfil, Privacidade", "confirmação específica de que os amigos",
+                       "dados de desempenho, de falhas e de diagnóstico", "identificador interno da conta e do hábito"):
             self.assertIn(needle, text)
         for right in ("confirmação da existência de tratamento", "acesso", "correção", "eliminação", "portabilidade", "revogação"):
             self.assertIn(right, text)
