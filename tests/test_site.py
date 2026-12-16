@@ -210,7 +210,7 @@ class Legal(unittest.TestCase):
         for needle in ("LGPD", "CPF", "data de nascimento", "fotografias", "Amazon Web Services", "Supabase", "Resend", "Apple",
                        "Google AdMob", "GitHub", "30 (trinta) dias", "fora do Brasil", "não personalizados",
                        "Autoridade Nacional de Proteção de Dados", "18 (dezoito) anos", "encarregado", "Resolução CD/ANPD",
-                       "dados pessoais sensíveis", "art. 11", "art. 19", "Denúncias e moderação"):
+                       "dados pessoais sensíveis", "art. 11", "art. 19", "Denúncias e moderação", "link para sair da lista"):
             self.assertIn(needle, text)
         for right in ("confirmação da existência de tratamento", "acesso", "correção", "eliminação", "portabilidade", "revogação"):
             self.assertIn(right, text)
@@ -253,6 +253,26 @@ class Legal(unittest.TestCase):
             self.assertNotIn("funcionalidade disponibilizada no aplicativo", text)  # consent revocation has no screen yet
         # the one place that may name the CPF in the data list is the sentence that says it is not collected
         self.assertNotRegex(privacy.split("3. Quais dados pessoais tratamos")[1].split("Dados pessoais sensíveis")[0], r"nome, data de nascimento, CPF")
+
+    def test_the_waitlist_has_a_page_to_leave_it_with_the_token_of_the_message(self):
+        page = pages()["waitlist/sair/index.html"]
+        self.assertIn("noindex", [a.get("content") for t, a in page.tags if t == "meta" and a.get("name") == "robots"])
+        scripts = [a.get("src") for a in page.all("script") if a.get("src")]
+        self.assertIn("/waitlist/config.js", scripts)
+        self.assertIn("/waitlist/sair/app.js", scripts)
+        self.assertEqual([t for t, _ in page.tags].count("h1"), 1)
+        self.assertIn("Sair da lista", page.body_text)
+        self.assertIn("/privacidade/", [a.get("href") for a in page.all("a")])
+        config = (ROOT / "waitlist" / "config.js").read_text()
+        self.assertIn("https://txofrqdfjhprcqjyzzzk.supabase.co/functions/v1/waitlist-unsubscribe", config)
+        script = (ROOT / "waitlist" / "sair" / "app.js").read_text()
+        self.assertIn("URLSearchParams", script)  # the token comes from the link in the message
+        self.assertIn("unsubscribeEndpoint", script)
+        self.assertNotIn("console.log", script)  # the token is a secret of the person: never logged
+
+    def test_the_waitlist_page_says_how_to_leave_the_list(self):
+        text = pages()["waitlist/index.html"].body_text
+        self.assertIn("link para sair da lista", text)
 
     def test_the_waitlist_tells_what_the_email_is_for_and_links_the_policy(self):
         page = pages()["waitlist/index.html"]
@@ -411,7 +431,7 @@ class Layout(unittest.TestCase):
     """Loads each page in real frames of phone and desktop widths (headless Chrome) and measures the layout."""
 
     WIDTHS = (320, 390, 768, 1024, 1280, 1440)
-    PATHS = ("/", "/waitlist/", "/404.html", "/privacidade/", "/termos/", "/suporte/")
+    PATHS = ("/", "/waitlist/", "/waitlist/sair/", "/404.html", "/privacidade/", "/termos/", "/suporte/")
 
     HARNESS = """<!doctype html><meta charset=utf-8><body><pre id=out>pending</pre><script>
     const widths=%s, paths=%s, results=[]; let todo=widths.length*paths.length;

@@ -71,3 +71,9 @@ laid out in two columns on wide screens).
 - `img/og.png` (link preview) and `img/apple-touch-icon.png` were drawn from the app's artwork and fonts with headless Chrome.
 - AdMob reads `app-ads.txt` from the **root** domain (`https://novoeu.app.br/app-ads.txt`); set the same domain as the
   developer website in App Store Connect.
+
+## Leaving the waitlist
+Every message sent to the waitlist must carry a link `https://novoeu.app.br/waitlist/sair/?t=<unsubscribe_token>`, where the token is the
+row's `unsubscribe_token` in Supabase (`public.waitlist`). The page posts it to the `waitlist-unsubscribe` Edge Function, which deletes the
+row (the token proves the address is the person's, so nobody can remove somebody else). The function source lives in Supabase, not in this
+public repo. Someone who has no message can ask by e-mail and the row is deleted by hand.

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sair da lista | NovoEu</title>
+  <meta name="description" content="Saia da lista de espera do NovoEu.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FFF8EC">
+  <meta name="color-scheme" content="light">
+  <link rel="preload" href="/fonts/Nunito-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/waitlist/style.css">
+</head>
+<body>
+  <main class="page">
+    <a class="back" href="/">← Voltar para o início</a>
+    <img class="mascot" src="/img/newme-worried.svg" alt="Newme, preocupado" width="228" height="266">
+
+    <h1 class="title">Sair da lista</h1>
+    <p class="lead">Quer mesmo sair da lista de espera do NovoEu? Seu e-mail e seu nome serão apagados e você não receberá mais avisos.</p>
+
+    <section class="card" id="confirm">
+      <h2 class="card-title">Confirmar</h2>
+      <p class="card-text" id="text">Toque no botão para sair da lista.</p>
+      <p class="message" id="message" role="status" aria-live="polite"></p>
+      <button class="btn" id="leave" type="button">Sair da lista</button>
+      <p class="hint">Veja como tratamos seus dados na <a href="/privacidade/">Política de Privacidade</a>. Dúvidas: <a href="mailto:support@novoeu.app.br">support@novoeu.app.br</a>.</p>
+    </section>
+
+    <section class="success" id="success" hidden>
+      <img class="mascot" src="/img/newme-happy.svg" alt="" width="228" height="266">
+      <h2 class="card-title">Pronto, você saiu da lista</h2>
+      <p class="card-text">Apagamos seus dados da lista de espera.</p>
+    </section>
+
+    <footer class="footer">© NovoEu · <a href="/">Início</a></footer>
+  </main>
+  <script src="/waitlist/config.js"></script>
+  <script src="/waitlist/sair/app.js"></script>
+</body>
+</html>
