@@ -174,6 +174,11 @@ class SiteLinks(unittest.TestCase):
         hrefs = [a.get("href") for a in pages()["waitlist/index.html"].all("a")]
         self.assertIn("/", hrefs)
 
+    def test_the_legal_pages_do_not_link_to_the_waitlist(self):
+        for page in ("privacidade", "termos", "suporte"):
+            hrefs = [a.get("href") for a in pages()[f"{page}/index.html"].all("a")]
+            self.assertNotIn("/waitlist/", hrefs, page)
+
 
 class Legal(unittest.TestCase):
     """The privacy policy, the terms and the support page. Their claims come from how the app and the server really work
