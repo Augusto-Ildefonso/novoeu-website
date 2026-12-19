@@ -154,7 +154,10 @@ p { margin: 0 0 12px; text-wrap: pretty; }
 .compare td { font-weight: 800; color: var(--ink); }
 .compare .col-pro, .compare td:last-child { background: var(--tile); }
 .compare thead th { font-size: 1.125rem; }
-.compare td.pro-win { color: #1d6f2b; font-size: .9375rem; }
+.compare td.pro-win { color: #000; font-weight: 900; font-size: .9375rem; }
+.compare thead th.col-pro { color: #000; font-weight: 700; }
+/* the Free column is quieter so the Pro column stands out (#707070 on the cream background still passes 4.5:1) */
+.compare thead th:nth-child(2), .compare td:nth-child(2) { color: #707070; }
 .compare .infinity { display: inline-block; font-size: 2.75rem; font-weight: 800; line-height: .6; transform: translateY(2px); }
 .compare td.pro-win .mark-no { color: #fff; background: #2a8f38; }
 #planos .cta { margin: 20px 0 8px; }
