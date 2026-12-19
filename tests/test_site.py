@@ -323,13 +323,28 @@ class Copy(unittest.TestCase):
         head = re.search(r"<thead>.*?</thead>", section, re.S).group(0)
         self.assertEqual(re.findall(r'<th scope="col"[^>]*>(.*?)</th>', head, re.S)[1:], ["Grátis", "Pro"])
         rows = re.findall(r"<tr>(.*?)</tr>", re.search(r"<tbody>.*?</tbody>", section, re.S).group(0), re.S)
-        self.assertGreaterEqual(len(rows), 6)
+        self.assertGreaterEqual(len(rows), 5)
         for row in rows:
             self.assertEqual(len(re.findall(r'<th scope="row"', row)), 1)
             cells = re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)
             self.assertEqual(len(cells), 2)
             for cell in cells:  # a yes/no mark carries text for screen readers, never only a symbol
                 self.assertTrue(re.sub(r"<[^>]+>|&[a-z]+;|[✓✕–—\s]", "", cell), cell)
+
+    def test_the_plans_table_sells_the_pro(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        section = re.search(r'<section[^>]*id="planos".*?</section>', html, re.S).group(0)
+        rows = re.findall(r"<tr>(.*?)</tr>", re.search(r"<tbody>.*?</tbody>", section, re.S).group(0), re.S)
+        cells = [[re.sub(r"<[^>]+>", "", c).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", r, re.S)] for r in rows]
+        # what the Pro adds comes first: the first three rows differ between the plans, and none of them says "no" to the Pro
+        for free, pro in cells[:3]:
+            self.assertNotEqual(free, pro)
+        self.assertIn("Nenhum", cells[0][1])
+        self.assertNotIn("mark-no", section)  # a dash in the Pro column reads as a loss
+        self.assertIn("pro-win", section)  # the Pro's gains are highlighted
+        self.assertIn('class="intro"', section)  # the benefit in one sentence above the table
+        self.assertIn("/waitlist/", re.findall(r'href="([^"]+)"', section))  # and a way in below it
+        self.assertNotIn("r$", section.lower())  # no price until it is in App Store Connect
 
     def test_the_site_calls_the_streak_ofensiva_like_the_app(self):
         for name, page in pages().items():

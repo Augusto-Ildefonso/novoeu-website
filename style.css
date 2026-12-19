@@ -154,6 +154,8 @@ p { margin: 0 0 12px; text-wrap: pretty; }
 .compare td { font-weight: 800; color: var(--ink); }
 .compare .col-pro, .compare td:last-child { background: var(--tile); }
 .compare thead th { font-size: 1.125rem; }
+.compare td.pro-win { color: #1d6f2b; font-size: .9375rem; }
+#planos .cta { margin: 20px 0 8px; }
 .mark { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-weight: 800; line-height: 1; }
 .mark-yes { color: #fff; background: #2a8f38; }
 .mark-no { color: var(--muted); background: var(--sunken); }
