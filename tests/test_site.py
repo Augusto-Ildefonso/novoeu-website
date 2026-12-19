@@ -345,6 +345,9 @@ class Copy(unittest.TestCase):
         self.assertIn('class="intro"', section)  # the benefit in one sentence above the table
         self.assertIn("/waitlist/", re.findall(r'href="([^"]+)"', section))  # and a way in below it
         self.assertNotIn("r$", section.lower())  # no price until it is in App Store Connect
+        free_column = [c[0] for c in cells[:3]]
+        self.assertEqual(free_column, ["Com anúncios", "Só 1", "Só 1"])  # the Free plan's limits are named, not softened
+        self.assertIn("teste grátis", section.lower())  # the trial is the strongest reason to try the Pro
 
     def test_the_site_calls_the_streak_ofensiva_like_the_app(self):
         for name, page in pages().items():
