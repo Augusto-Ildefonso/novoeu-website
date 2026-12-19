@@ -323,7 +323,7 @@ class Copy(unittest.TestCase):
         head = re.search(r"<thead>.*?</thead>", section, re.S).group(0)
         self.assertEqual(re.findall(r'<th scope="col"[^>]*>(.*?)</th>', head, re.S)[1:], ["Grátis", "Pro"])
         rows = re.findall(r"<tr>(.*?)</tr>", re.search(r"<tbody>.*?</tbody>", section, re.S).group(0), re.S)
-        self.assertGreaterEqual(len(rows), 5)
+        self.assertEqual(len(rows), 3)  # only what the Pro changes
         for row in rows:
             self.assertEqual(len(re.findall(r'<th scope="row"', row)), 1)
             cells = re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)
@@ -335,19 +335,20 @@ class Copy(unittest.TestCase):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         section = re.search(r'<section[^>]*id="planos".*?</section>', html, re.S).group(0)
         rows = re.findall(r"<tr>(.*?)</tr>", re.search(r"<tbody>.*?</tbody>", section, re.S).group(0), re.S)
-        cells = [[re.sub(r"<[^>]+>", "", c).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", r, re.S)] for r in rows]
-        # what the Pro adds comes first: the first three rows differ between the plans, and none of them says "no" to the Pro
-        for free, pro in cells[:3]:
-            self.assertNotEqual(free, pro)
-        self.assertIn("Nenhum", cells[0][1])
-        self.assertNotIn("mark-no", section)  # a dash in the Pro column reads as a loss
+        cells = [re.findall(r"<td[^>]*>(.*?)</td>", r, re.S) for r in rows]
+        visible = [[re.sub(r"<span class=\"sr-only\">.*?</span>|<[^>]+>", "", c).strip() for c in row] for row in cells]
+        # ads: a check for the Free plan (it has them) and a cross for the Pro (it does not); "Outros": 1 and infinity; freezes: 1x and 2x
+        self.assertIn("mark-yes", cells[0][0])
+        self.assertIn("mark-no", cells[0][1])
+        self.assertIn("Sem anúncios", cells[0][1])  # a screen reader says what the cross means
+        self.assertEqual(visible[1], ["1", "∞"])
+        self.assertIn("Ilimitados", cells[1][1])
+        self.assertEqual(visible[2], ["1x", "2x"])
         self.assertIn("pro-win", section)  # the Pro's gains are highlighted
         self.assertIn('class="intro"', section)  # the benefit in one sentence above the table
         self.assertIn("/waitlist/", re.findall(r'href="([^"]+)"', section))  # and a way in below it
-        self.assertNotIn("r$", section.lower())  # no price until it is in App Store Connect
-        free_column = [c[0] for c in cells[:3]]
-        self.assertEqual(free_column, ["Com anúncios", "Só 1", "Só 1"])  # the Free plan's limits are named, not softened
         self.assertIn("teste grátis", section.lower())  # the trial is the strongest reason to try the Pro
+        self.assertNotIn("r$", section.lower())  # no price until it is in App Store Connect
 
     def test_the_site_calls_the_streak_ofensiva_like_the_app(self):
         for name, page in pages().items():
