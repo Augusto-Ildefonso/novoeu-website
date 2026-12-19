@@ -159,7 +159,9 @@ p { margin: 0 0 12px; text-wrap: pretty; }
 /* the Free column is quieter so the Pro column stands out (#707070 on the cream background still passes 4.5:1) */
 .compare thead th:nth-child(2), .compare td:nth-child(2) { color: #707070; }
 .compare .infinity { display: inline-block; font-size: 2.75rem; font-weight: 800; line-height: .6; transform: translateY(2px); }
-.compare td.pro-win .mark-no { color: #fff; background: #2a8f38; }
+/* the Free column's check is the color of its text; the Pro's cross is inverted: dark circle, light cross */
+.compare td:nth-child(2) .mark-yes { color: #fff; background: #707070; }
+.compare td.pro-win .mark-no { color: #fff0d5; background: #111; }
 #planos .cta { margin: 20px 0 8px; }
 .mark { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-weight: 800; line-height: 1; }
 .mark-yes { color: #fff; background: #2a8f38; }
